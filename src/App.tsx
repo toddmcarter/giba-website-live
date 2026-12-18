@@ -1,6 +1,57 @@
 import { Building2, Mail, Globe, Users, Handshake, TrendingUp, Zap, Sparkles, Linkedin, Newspaper } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 
+type BoardMember = {
+  name: string;
+  title: string;
+  photo?: string;
+  linkedin?: string;
+  bio: string;
+};
+
+const boardMembers: BoardMember[] = [
+  {
+    name: 'David Zalik',
+    title: 'Chair',
+    photo: '/david_zalik.jpg',
+    linkedin: 'https://www.linkedin.com/in/davidzalik/',
+    bio: 'David Zalik is an Atlanta entrepreneur and philanthropist. He founded the fintech company GreenSky in 2006 and led it as Chairman and CEO through its Nasdaq listing and its acquisition by Goldman Sachs. Together with his wife, Helen, he co-founded The Zalik Foundation.',
+  },
+  {
+    name: 'Allan Kamensky',
+    title: 'Director',
+    photo: '/allan_kamensky.jpg',
+    linkedin: 'https://www.linkedin.com/in/allan-kamensky-7b9a89203/',
+    bio: 'Allan Kamensky is Chief Legal Officer of Pinnacle Financial Partners, where he oversees the firm’s legal, regulatory, compliance and governmental affairs. He previously served as Executive Vice President and General Counsel of Synovus, which he joined in 2014 after years as a partner at the Columbus, Georgia law firm Page, Scrantom, Sprouse, Tucker & Ford. Allan is a graduate of Tulane University and the University of Georgia School of Law.',
+  },
+  {
+    name: 'Doug Hertz',
+    title: 'Director',
+    photo: '/doug_hertz.jpg',
+    bio: 'Doug Hertz is Chairman and CEO of United Distributors, Georgia’s largest beverage alcohol distributor, which he has led since 1984 as the third generation of his family at the helm. A native Atlantan, he began his career at KPMG and holds a BA and MBA from Tulane University. He has served on many civic, business and nonprofit boards across Atlanta.',
+  },
+  {
+    name: 'Mitchell Kopelman',
+    title: 'Director',
+    photo: '/mitchell_kopelman.jpg',
+    linkedin: 'https://www.linkedin.com/in/mitchellkopelman/',
+    bio: 'Mitchell Kopelman, CPA, has been a partner at Aprio since 1990 and leads the firm’s technology practice. He advises technology companies in fintech, health tech, transaction processing and blockchain on tax strategy, from pre-revenue through growth and liquidity events, and helped build Aprio’s blockchain practice.',
+  },
+  {
+    name: 'Inon Dinesman',
+    title: 'Founding Executive Director',
+    photo: '/inon_dinesman.jpg',
+    linkedin: 'https://www.linkedin.com/in/dinesman/',
+    bio: 'Inon Dinesman is a sales and business development leader with more than 16 years of experience. Born and raised in Israel, he led technology deals across Europe, the Middle East and Africa for HP and Oracle. In Atlanta, he held sales and business development leadership roles at early-stage FinTech and AI startups, including Kabbage, one of the city’s best-known FinTech success stories. He holds an MBA from Tel Aviv University.',
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+
 function App() {
   const [scrollY, setScrollY] = useState(0);
   const [isVisible, setIsVisible] = useState<{ [key: string]: boolean }>({});
@@ -213,7 +264,7 @@ function App() {
                     <div className="relative group">
                       <div className="absolute -inset-1 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition-opacity" />
                       <img
-                        src="/Untitled_design_(19).png"
+                        src="/suzanne_spaner.jpg"
                         alt="Suzanne Spaner"
                         className="relative w-40 h-40 rounded-2xl object-cover shadow-lg border-4 border-white grayscale"
                       />
@@ -448,6 +499,70 @@ function App() {
                   <p className="text-gray-600 text-sm leading-relaxed">Building lasting partnerships across key industries and sectors.</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="board" className="py-20 px-6 relative">
+          <div className="max-w-5xl mx-auto">
+            <h2
+              id="board-title"
+              data-animate
+              className={`text-3xl font-light text-gray-900 mb-12 transition-all duration-700 ${
+                isVisible['board-title'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+            >
+              Board of Directors
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {boardMembers.map((member, i) => (
+                <div
+                  key={member.name}
+                  id={`board-card-${i + 1}`}
+                  data-animate
+                  className={`bg-white rounded-3xl p-6 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-500 ${
+                    isVisible[`board-card-${i + 1}`] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                  } ${i === boardMembers.length - 1 && boardMembers.length % 2 === 1 ? 'md:col-span-2 md:max-w-[calc(50%-0.75rem)] md:mx-auto md:w-full' : ''}`}
+                  style={{ transitionDelay: `${i * 0.1}s` }}
+                >
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="relative group flex-shrink-0">
+                      <div className="absolute -inset-1 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition-opacity" />
+                      {member.photo ? (
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          className="relative w-24 h-24 rounded-2xl object-cover shadow-lg border-4 border-white"
+                        />
+                      ) : (
+                        <div
+                          role="img"
+                          aria-label={`${member.name} (photo coming soon)`}
+                          className="relative w-24 h-24 rounded-2xl shadow-lg border-4 border-white bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white text-2xl font-light tracking-wide"
+                        >
+                          {initials(member.name)}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">{member.name}</h3>
+                      <p className="text-blue-600 font-medium">{member.title}</p>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors group mt-1"
+                        >
+                          <Linkedin className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                          <span className="underline">LinkedIn</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed text-sm">{member.bio}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
